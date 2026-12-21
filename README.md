@@ -1,17 +1,26 @@
 # Thanusha M — Interactive 3D Developer Portfolio
 
-An architectural, interactive 3D developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Three.js / React Three Fiber**, **GSAP**, **Framer Motion**, **Lenis**, **React Hook Form + Zod**, and **Resend**.
+**Live Portfolio:** [thanushaa-portfolio.vercel.app](https://thanushaa-portfolio.vercel.app/)  
+**Repository:** [github.com/Thanushaa22/thanushaa-portfolio](https://github.com/Thanushaa22/thanushaa-portfolio)
+
+An architectural, interactive 3D developer portfolio built for **Thanusha M** with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Three.js / React Three Fiber**, **GSAP**, **Framer Motion**, **Lenis**, **React Hook Form + Zod**, and **Resend**.
+
+---
 
 ## Key Features
-- **Cinematic Preloader**: Animated `000`–`100` counter, rotating professional disciplines, and one-click/returning-visitor skip.
-- **Minimalist Navigation & Eclipse Theme Switcher**: Custom `TM` monogram, live `Asia/Kolkata` clock, animated availability badge, fullscreen menu overlay, and orbital eclipse switcher toggling a 60-30-10 Quiet Luxury palette (Obsidian Noir `#141210` · Warm Ivory `#EDE6D8` · Burnished Champagne Gold `#C8A45D`) and Alabaster Ivory daylight mode.
-- **Hero Experience**: Mechanical flip-role module, magnetic CTAs, and an interactive studio-lit portrait opening the 3D ability card.
-- **Interactive 3D Corridor**: Five uniquely styled luxury doors (WebGL Three.js on capable desktops + lightweight CSS 3D swipeable corridor fallback) with hover hinge opening, drag/wheel/keyboard navigation, and camera transitions into `/doors/[slug]`.
-- **11 Dedicated Project Case Studies**: Individual routes at `/projects/[slug]` with direct GitHub repositories, live demos where available, interactive architecture diagrams, challenges, and stack details.
-- **Collectible 3D Ability Card**: Mouse tilt, holographic foil, drag-to-rotate, click/double-tap flip, and zero arbitrary numeric scores.
-- **Scroll-Controlled Career Timeline**: Sticky odometer year counter (`2021`–`NOW`) and progressive milestone cards.
-- **Interactive Technology Laboratory**: Clickable tech nodes highlighting connected tools and matching projects.
-- **5-Step Contact Wizard**: Client + server Zod validation, honeypot spam protection, IP sliding-window rate limiting, and Resend email dispatch (explicitly reporting missing credentials when `RESEND_API_KEY` is unset).
+
+- **Cinematic Preloader**: Animated `000`–`100` counter, rotating discipline pills, and one-click / returning-visitor skip.
+- **Minimalist Navigation & Ceiling Pull-Cord Theme Switcher**: Custom octagonal `TM` monogram crest (with matching `icon.svg` favicon), live `Asia/Kolkata` clock, availability indicator, fullscreen menu overlay, and ceiling-mounted pull-cord toggle switching between Obsidian Noir (`#141210` / `#EDE6D8` / `#C8A45D`) and Warm Ivory daylight mode.
+- **3D Hero Experience**: Interactive 3D spiral flip-calendar discipline board (`FocusDisciplineBoard3D`), magnetic CTAs, and frameless 3D monochrome cutout portrait framed with dual-layered champagne-gold studio lighting (`HeroPortrait3D`).
+- **Interactive 3D Gallery Wall Corridor**: Five uniquely finished fluted arched doors (`ArchedDoorsWall`) featuring 3D lock-stile thickness, brass plaque typography, animated handles, drag/wheel/swipe/keyboard navigation, and seamless transitions into `/doors/[slug]` chamber overlays.
+- **11 Dedicated Project Case Studies**: Static-rendered routes at `/projects/[slug]` featuring problem/solution breakdowns, interactive architecture diagrams, key features, engineering challenges, system module breakdowns, GitHub links, and live deployments where available.
+- **Collectible 3D Ability Card**: Extruded 3D card slab (`AbilityCard3D`) with mouse tilt, holographic champagne foil, drag-to-rotate, click/keyboard flip, and modal inspection (`AbilityCardModal`).
+- **3D Scroll-Controlled Career Timeline**: Sticky mechanical split-flap odometer year plaque (`2021`–`NOW`) and Z-elevated milestone cards covering university degrees and engineering internships.
+- **Interactive 3D Technology Laboratory**: Orbital tech constellation (`TechLaboratory`) where selecting any technology cross-references the exact projects in which it was used.
+- **3D Multi-Step Contact Wizard**: Focus-safe 5-step enquiry wizard (`ContactWizard`) with Zod validation, honeypot spam trap, sliding-window IP rate limiting, Resend server dispatch when `RESEND_API_KEY` is configured, and automatic pre-filled `mailto:thanushamanjunath2233@gmail.com` client handoff when no API key is set.
+- **3D Editorial Footer & Lenis Smooth Scrolling**: 3D monument stage, equal-height 3D sitemap plaques, GPU-composited scroll progress bar, and unified Lenis anchor/back-to-top scrolling.
+
+---
 
 ## Local Setup
 
@@ -20,34 +29,49 @@ An architectural, interactive 3D developer portfolio built with **Next.js (App R
    npm install
    ```
 
-2. Configure environment variables:
+2. Configure optional environment variables:
    ```bash
    cp .env.example .env.local
    ```
-   Fill in `RESEND_API_KEY` from [resend.com](https://resend.com) to enable live contact form email delivery.
+   - `RESEND_API_KEY` (optional): Add a key from [resend.com](https://resend.com) for direct server-side delivery via `/api/contact`. Without it, enquiries automatically open the visitor's mail client pre-filled to `thanushamanjunath2233@gmail.com`.
+   - `NEXT_PUBLIC_SITE_URL`: Set to `https://thanushaa-portfolio.vercel.app` in production (or `http://localhost:3000` locally).
 
 3. Run the development server:
    ```bash
    npm run dev
    ```
 
-4. Run production typecheck and build:
+4. Run lint, typecheck, and production build:
    ```bash
+   npm run lint
    npm run typecheck
    npm run build
    ```
 
-## Customization Guide
-All personal info, projects, doors, timeline milestones, skills, certifications, and placeholder paths are centralized in `src/data/`:
-- `src/data/profile.ts` — Name, bio, socials, availability, `resumePath`, and portrait placeholder note.
-- `src/data/doors.ts` — Six corridor doors and linked projects.
-- `src/data/projects.ts` — All 11 case studies, architecture nodes/edges, screenshots placeholders, and direct GitHub/Live URL fields.
-- `src/data/timeline.ts` — Career & education milestones.
-- `src/data/skills.ts` — Technology laboratory nodes and project mappings.
-- `public/resume/Thanusha_M_Resume.pdf` — Default downloadable resume PDF (or override via `NEXT_PUBLIC_RESUME_PATH`).
+---
+
+## Architecture & Content Configuration
+
+All portfolio content and media are centralized in `src/data/` and `public/`:
+- `src/data/profile.ts` — Identity copy, socials, availability status, resume path, and portrait settings.
+- `src/data/doors.ts` — The 5 gallery doors and their linked project slugs.
+- `src/data/projects.ts` — All 11 project case studies, architecture graphs, module breakdowns, and GitHub / Live URLs.
+- `src/data/timeline.ts` — Career and academic milestones.
+- `src/data/skills.ts` — Interactive Technology Laboratory nodes and project mappings.
+- `public/resume/Thanusha_M_Resume.pdf` — Downloadable resume PDF (overridable via `NEXT_PUBLIC_RESUME_PATH`).
+
+---
 
 ## Deployment (Vercel)
-1. Push the repository to GitHub.
-2. Import the repository in [Vercel](https://vercel.com).
-3. Add `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_RESUME_PATH`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Project Settings → Environment Variables.
-4. Deploy.
+
+Live deployment: [https://thanushaa-portfolio.vercel.app/](https://thanushaa-portfolio.vercel.app/)
+
+To redeploy or configure environment variables in Vercel:
+1. Open the project in [Vercel](https://vercel.com) linked to `Thanushaa22/thanushaa-portfolio`.
+2. In **Project Settings → Environment Variables**, set:
+   - `NEXT_PUBLIC_SITE_URL=https://thanushaa-portfolio.vercel.app`
+   - `NEXT_PUBLIC_RESUME_PATH=/resume/Thanusha_M_Resume.pdf`
+   - `CONTACT_TO_EMAIL=thanushamanjunath2233@gmail.com`
+   - `CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>`
+   - `RESEND_API_KEY=<your_resend_api_key>` *(optional)*
+3. Push to `main` to trigger an automatic deployment.
