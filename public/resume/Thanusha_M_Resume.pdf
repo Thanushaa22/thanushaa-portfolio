@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 2462 >> stream
+BT
+/F1 10 Tf
+48 760 Td
+14.5 TL
+/F1 15 Tf (THANUSHA M) Tj T* /F1 10 Tf
+(Software Engineer | Full-Stack Developer | AI & GenAI) Tj T*
+(Bengaluru, India | thanushamanjunath2233@gmail.com) Tj T*
+(GitHub: github.com/thanushaa22 | LinkedIn: linkedin.com/in/thanusha2233) Tj T*
+( ) Tj T*
+(EDUCATION) Tj T*
+(2024 - 2026 | Master of Computer Applications \\(MCA\\) - Presidency University, Bengaluru \\(CGPA: 8.64\\)) Tj T*
+(2021 - 2024 | Bachelor of Computer Applications \\(BCA\\) - University of Mysore) Tj T*
+( ) Tj T*
+(EXPERIENCE) Tj T*
+(Feb 2026 - May 2026 | Associate Software Engineer Intern - Mphasis, Bengaluru) Tj T*
+(  Backend workflows, Python-based data processing, data validation, analytics & business reporting.) Tj T*
+(Jun 2025 - Sep 2025 | Data Analyst Intern - iStudio) Tj T*
+(  Python, SQL pipelines, data transformation, analytical querying and dashboards.) Tj T*
+(Mar 2024 - Apr 2024 | Web Developer Intern - Orion Web Service) Tj T*
+(  Full-stack web development, REST API integration, database connectivity, debugging and testing.) Tj T*
+( ) Tj T*
+(SELECTED PROJECTS \\(github.com/thanushaa22\\)) Tj T*
+(1. EnterpriseIQ - Enterprise AI & Retrieval Platform \\(enterprise-iq.onrender.com\\)) Tj T*
+(2. AI-Based Deepfake Detection - PyTorch EfficientNet-B0 & Grad-CAM Explainability) Tj T*
+(3. Maison Luxe E-Commerce - Full-Stack Luxury Storefront \\(maison-luxe-ecommerce.vercel.app\\)) Tj T*
+(4. Urban Nexus AI - Smart City Intelligence Platform \\(urban-nexus-deploy.vercel.app\\)) Tj T*
+(5. Web Data Mining & Terrorism Analysis - Python NLP, TF-IDF, K-Means & Streamlit) Tj T*
+(6. 3D Construction Building - Interactive Three.js Architectural Visualizer) Tj T*
+(7. Disaster Relief Management System - React.js, Node.js, Express.js, MySQL & JWT RBAC) Tj T*
+(8. VoiceSight - Google Home Smart Camera & Flask OAuth Integration) Tj T*
+(9. Live Detection of People Safety - NLP & Deep Learning Real-Time Inference) Tj T*
+(10. PDF Translator with Text-to-Speech - Python Multilingual Document & Audio Synthesis) Tj T*
+(11. E-Commerce Sales Dashboard - Python, SQL, Pandas & Power BI Analytics) Tj T*
+( ) Tj T*
+(CORE TECHNOLOGIES) Tj T*
+(Languages: Java, Python, JavaScript, TypeScript, SQL) Tj T*
+(Frontend & 3D: React.js, Next.js, Tailwind CSS, Three.js, React Three Fiber, GSAP) Tj T*
+(Backend & Data: Node.js, Express.js, Flask, MySQL, Pandas, Power BI) Tj T*
+(AI & GenAI: PyTorch, RAG Pipelines, Embeddings, Vector Search, NLP, Grad-CAM) Tj T*
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002755 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2825
+%%EOF
