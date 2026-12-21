@@ -20,6 +20,8 @@ export const PROFILE = {
   timezone: "Asia/Kolkata",
   educationHighlight: "MCA Graduate · Presidency University (CGPA: 8.64)",
   email: "thanushamanjunath2233@gmail.com",
+  phone: "+91 9606360409",
+  phoneHref: "tel:+919606360409",
   resumePath: process.env.NEXT_PUBLIC_RESUME_PATH || "/resume/Thanusha_M_Resume.pdf",
   portrait: {
     heroImage: "/images/thanusha-card-cutout.png",
@@ -65,6 +67,12 @@ export const PROFILE = {
       label: "Email",
       href: "mailto:thanushamanjunath2233@gmail.com",
       handle: "thanushamanjunath2233@gmail.com",
+      external: false,
+    },
+    {
+      label: "Phone",
+      href: "tel:+919606360409",
+      handle: "+91 9606360409",
       external: false,
     },
   ] satisfies SocialLink[],

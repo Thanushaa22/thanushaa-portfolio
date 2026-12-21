@@ -8,10 +8,12 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Loader2,
   Mail,
+  Phone,
   Send,
   X,
 } from "lucide-react";
@@ -844,17 +846,39 @@ function DirectChannelsCard3D() {
             className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[#C8A45D]/65 to-transparent"
           />
 
-          <div style={{ transform: "translateZ(12px)" }} className="relative space-y-3">
+          <div style={{ transform: "translateZ(12px)" }} className="relative space-y-3.5">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#C8A45D]">
               DIRECT CHANNELS
             </p>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="block font-mono-tech text-sm font-medium text-[var(--text-primary)] underline-offset-4 hover:text-[#C8A45D] hover:underline"
-            >
-              {PROFILE.email}
-            </a>
-            <div className="flex items-center gap-2 pt-1">
+            <div className="space-y-2.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="flex items-center gap-2.5 font-mono-tech text-sm font-medium text-[var(--text-primary)] underline-offset-4 hover:text-[#C8A45D] hover:underline"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+                <span className="truncate">{PROFILE.email}</span>
+              </a>
+              <a
+                href={PROFILE.phoneHref}
+                className="flex items-center gap-2.5 font-mono-tech text-sm font-medium text-[var(--text-primary)] underline-offset-4 hover:text-[#C8A45D] hover:underline"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+                <span>{PROFILE.phone}</span>
+              </a>
+              <a
+                href={
+                  PROFILE.socials.find((s) => s.label === "LinkedIn")?.href ??
+                  "https://www.linkedin.com/in/thanusha2233"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 font-mono-tech text-sm font-medium text-[var(--text-primary)] underline-offset-4 hover:text-[#C8A45D] hover:underline"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+                <span className="truncate">linkedin.com/in/thanusha2233</span>
+              </a>
+            </div>
+            <div className="flex items-center gap-2 border-t border-[var(--border-hairline)] pt-3">
               <span className="h-2 w-2 rounded-full bg-[#C8A45D] shadow-[0_0_8px_rgba(200,164,93,0.7)]" />
               <p className="font-mono-tech text-xs text-[var(--text-secondary)]">
                 {PROFILE.availabilityText}
