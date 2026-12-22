@@ -22,13 +22,13 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     organization: "University of Mysore",
     type: "education",
     summary:
-      "Built strong computer science fundamentals across programming languages, database management systems, web technologies, and software engineering principles.",
+      "Built strong computer science fundamentals across programming languages, database management systems, web technologies, and software engineering principles—graduating with a CGPA of 8.17.",
     highlights: [
+      "CGPA: 8.17",
       "Core foundations in Java, SQL & web programming",
       "Built relational database and full-stack software engineering foundations",
-      "Developed problem-solving discipline across algorithmic & system coursework",
     ],
-    badge: "UNDERGRADUATE FOUNDATION",
+    badge: "CGPA: 8.17",
   },
   {
     id: "orion",
