@@ -275,6 +275,7 @@ export function AbilityCard3D({ compact = false }: AbilityCard3DProps) {
                     src={PROFILE.portrait.cardImage}
                     alt={PROFILE.portrait.alt}
                     fill
+                    unoptimized
                     sizes="160px"
                     style={{ filter: PROFILE.portrait.filterCss }}
                     className="object-cover object-top"

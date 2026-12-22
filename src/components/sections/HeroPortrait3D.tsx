@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { PROFILE } from "@/data/profile";
 
 interface HeroPortrait3DProps {
@@ -11,44 +18,70 @@ interface HeroPortrait3DProps {
 
 export function HeroPortrait3D({ onOpenAbilityCard }: HeroPortrait3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
 
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
-  const [sheen, setSheen] = useState({ x: 50, y: 38, active: false });
+  // GPU-driven spring motion values (zero React re-renders on pointer move)
+  const rawRx = useMotionValue(0);
+  const rawRy = useMotionValue(0);
+  const rawTx = useMotionValue(0);
+  const rawTy = useMotionValue(0);
+  const rawSheenX = useMotionValue(50);
+  const rawSheenY = useMotionValue(38);
+  const rawHover = useMotionValue(0);
+
+  const springCfg = { stiffness: 170, damping: 20, mass: 0.75 };
+  const rx = useSpring(rawRx, springCfg);
+  const ry = useSpring(rawRy, springCfg);
+  const tx = useSpring(rawTx, springCfg);
+  const ty = useSpring(rawTy, springCfg);
+  const sheenX = useSpring(rawSheenX, springCfg);
+  const sheenY = useSpring(rawSheenY, springCfg);
+  const hoverSpring = useSpring(rawHover, { stiffness: 200, damping: 26 });
+
+  const backTx = useTransform(tx, (v) => v * -0.65);
+  const backTy = useTransform(ty, (v) => v * -0.65);
+  const pillTx = useTransform(tx, (v) => v * 1.35);
+  const pillTy = useTransform(ty, (v) => v * 1.35);
+
+  const outerGlowBg = useMotionTemplate`radial-gradient(ellipse 68% 64% at ${sheenX}% ${sheenY}%, rgba(200, 164, 93, 0.44), transparent 72%)`;
+  const innerGlowBg = useMotionTemplate`radial-gradient(circle at ${sheenX}% ${sheenY}%, rgba(228, 202, 146, 0.38), transparent 64%)`;
+  const backGlowOpacity = useTransform(hoverSpring, [0, 1], [0.82, 1]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const outerRect = containerRef.current?.getBoundingClientRect();
-    if (!outerRect) return;
+    if (!outerRect || e.pointerType !== "mouse" || prefersReduced) return;
 
-    const nx = (e.clientX - outerRect.left) / outerRect.width;
-    const ny = (e.clientY - outerRect.top) / outerRect.height;
+    const nx = Math.min(1, Math.max(0, (e.clientX - outerRect.left) / outerRect.width));
+    const ny = Math.min(1, Math.max(0, (e.clientY - outerRect.top) / outerRect.height));
 
-    if (e.pointerType === "mouse") {
-      setTilt({
-        rx: (0.5 - ny) * 14,
-        ry: (nx - 0.5) * 16,
-        tx: (nx - 0.5) * 14,
-        ty: (ny - 0.5) * 10,
-      });
-      setSheen({ x: nx * 100, y: ny * 100, active: true });
-    }
+    rawRx.set((0.5 - ny) * 16);
+    rawRy.set((nx - 0.5) * 18);
+    rawTx.set((nx - 0.5) * 16);
+    rawTy.set((ny - 0.5) * 12);
+    rawSheenX.set(nx * 100);
+    rawSheenY.set(Math.min(62, ny * 100));
+    rawHover.set(1);
   };
 
   const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 });
-    setSheen((prev) => ({ ...prev, active: false }));
+    rawRx.set(0);
+    rawRy.set(0);
+    rawTx.set(0);
+    rawTy.set(0);
+    rawSheenX.set(50);
+    rawSheenY.set(38);
+    rawHover.set(0);
   };
-
-  const isResting = tilt.rx === 0 && tilt.ry === 0;
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.15, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 1.1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
       className="relative mx-auto w-full max-w-[440px]"
-      style={{ perspective: "1200px" }}
+      style={{ perspective: "1300px" }}
     >
-      <div
+      <motion.div
         ref={containerRef}
         role="button"
         tabIndex={0}
@@ -61,104 +94,174 @@ export function HeroPortrait3D({ onOpenAbilityCard }: HeroPortrait3DProps) {
             onOpenAbilityCard();
           }
         }}
-        aria-label="3D black and white studio portrait of Thanusha M with champagne gold rim lighting — click to open interactive 3D ability card"
+        aria-label="Animated 3D studio portrait of Thanusha M with champagne gold orbital light — click to open interactive 3D ability card"
         data-cursor="Open Ability Card"
         style={{
           transformStyle: "preserve-3d",
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transition: isResting
-            ? "transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)"
-            : "transform 0.12s ease-out",
+          rotateX: rx,
+          rotateY: ry,
         }}
         className="group relative aspect-[3/4] w-full cursor-pointer select-none focus:outline-none"
       >
-        {/* Back Spatial Depth Plane: Atmospheric Champagne Rim Glow & Grounded Pedestal Shadow (No Box Frame) */}
-        <div
+        {/* LAYER 1 (Z = -48px): Grounded Studio Halo & Synced Floor Shadow */}
+        <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            transform: `translate3d(${tilt.tx * -0.55}px, ${tilt.ty * -0.55}px, -42px)`,
-            transition: isResting
-              ? "transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)"
-              : "transform 0.12s ease-out",
+            transformStyle: "preserve-3d",
+            x: backTx,
+            y: backTy,
+            z: -48,
           }}
         >
-          {/* Warm 24K champagne gold architectural halo rings & dual-layer studio backlight */}
-          <div
-            className="absolute inset-x-[4%] top-[4%] bottom-[12%] rounded-full blur-3xl transition-opacity duration-500"
+          {/* Breathing Dual-Layer Champagne Gold Backlight */}
+          <motion.div
+            animate={prefersReduced ? undefined : { scale: [1, 1.05, 1] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-x-[4%] top-[4%] bottom-[12%] rounded-full blur-3xl"
             style={{
-              opacity: sheen.active ? 1 : 0.85,
-              background: `radial-gradient(ellipse 68% 64% at ${sheen.x}% ${Math.min(54, sheen.y)}%, rgba(200, 164, 93, 0.42), transparent 72%)`,
+              opacity: backGlowOpacity,
+              background: outerGlowBg,
             }}
           />
-          <div
-            className="absolute inset-x-[15%] top-[10%] bottom-[26%] rounded-full blur-2xl transition-opacity duration-500"
+          <motion.div
+            animate={prefersReduced ? undefined : { scale: [1.03, 0.96, 1.03] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-x-[15%] top-[10%] bottom-[26%] rounded-full blur-2xl"
             style={{
-              opacity: sheen.active ? 0.95 : 0.72,
-              background: `radial-gradient(circle at ${sheen.x}% ${Math.min(48, sheen.y)}%, rgba(228, 202, 146, 0.36), transparent 65%)`,
+              opacity: backGlowOpacity,
+              background: innerGlowBg,
             }}
           />
-          {/* Subtle concentric gold astrolabe rings behind portrait (frameless radial motif) */}
-          <div
-            className="absolute top-[7%] left-1/2 h-[76%] w-[94%] -translate-x-1/2 rounded-full border border-[#C8A45D]/28"
-          />
-          <div
-            className="absolute top-[13%] left-1/2 h-[64%] w-[78%] -translate-x-1/2 rounded-full border border-dashed border-[#E4CA92]/22"
-          />
-          {/* Subtle grounded elliptical floor shadow */}
-          <div
+
+          {/* Dynamic Elliptical Pedestal Shadow Synced with 3D Levitation */}
+          <motion.div
+            animate={
+              prefersReduced
+                ? undefined
+                : { scale: [1, 0.86, 1], opacity: [0.64, 0.42, 0.64] }
+            }
+            transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
             className="absolute right-[14%] bottom-0 left-[14%] h-7 rounded-full blur-xl"
             style={{
               background:
-                "radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, transparent 72%)",
+                "radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, transparent 72%)",
             }}
           />
-        </div>
+        </motion.div>
 
-        {/* Middle 3D Hero Subject Plane (Elevated Forward in Z, Crisp Silver-Gelatin B&W Cutout + Bottom Hem Fade) */}
-        <div
+        {/* LAYER 2 (Z = +36px): Continuous Living 3D Subject Animation + Additive Pointer Parallax */}
+        <motion.div
           className="relative h-full w-full"
           style={{
-            transform: `translate3d(${tilt.tx}px, ${tilt.ty}px, 34px)`,
-            transition: isResting
-              ? "transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)"
-              : "transform 0.12s ease-out",
-            filter:
-              "drop-shadow(0 12px 14px rgba(0, 0, 0, 0.36)) drop-shadow(0 0 14px rgba(228, 202, 146, 0.22))",
-            WebkitMaskImage:
-              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.85) 8%, #000000 18%)",
-            maskImage:
-              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.85) 8%, #000000 18%)",
+            transformStyle: "preserve-3d",
+            x: tx,
+            y: ty,
+            z: 36,
           }}
         >
-          <Image
-            src={PROFILE.portrait.heroImage}
-            alt={PROFILE.portrait.alt}
-            fill
-            priority
-            unoptimized
-            sizes="(max-width: 1024px) 92vw, 440px"
-            style={{ filter: PROFILE.portrait.filterCss }}
-            className="object-contain object-bottom"
-          />
-        </div>
+          <motion.div
+            className="relative h-full w-full"
+            animate={
+              prefersReduced
+                ? undefined
+                : {
+                    y: [0, -10, 0],
+                    rotateY: [-4.5, 4.5, -4.5],
+                    rotateX: [2, -1.8, 2],
+                    scale: [1, 1.016, 1],
+                  }
+            }
+            transition={{
+              y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+              rotateY: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
+              rotateX: { duration: 6.1, repeat: Infinity, ease: "easeInOut" },
+              scale: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            style={{
+              transformStyle: "preserve-3d",
+              filter:
+                "drop-shadow(0 14px 16px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 14px rgba(228, 202, 146, 0.22))",
+              WebkitMaskImage:
+                "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.86) 8%, #000000 18%)",
+              maskImage:
+                "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.86) 8%, #000000 18%)",
+            }}
+          >
+            {/* Unified filter container so sculpted 3D skin, blinking eyelids & eye catchlights share exact champagne tone */}
+            <div
+              className="relative h-full w-full"
+              style={{ filter: PROFILE.portrait.filterCss }}
+            >
+              <Image
+                src={PROFILE.portrait.heroImage}
+                alt={PROFILE.portrait.alt}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1024px) 92vw, 440px"
+                className="object-contain object-bottom"
+              />
 
-        {/* Front Floating Plane: "My ability card" Pill */}
-        <div
+              {/* Natural Human-Rhythm Eye Blink Eyelids (aligned symmetrically to straight 3:4 portrait eyes) */}
+              {!prefersReduced && (
+                <>
+                  {[
+                    { left: "39.8%", width: "9.4%" },
+                    { left: "55.0%", width: "9.4%" },
+                  ].map((eye, idx) => (
+                    <motion.span
+                      key={idx}
+                      aria-hidden="true"
+                      animate={{
+                        scaleY: [0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0],
+                        opacity: [0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0],
+                      }}
+                      transition={{
+                        duration: 9.2,
+                        repeat: Infinity,
+                        times: [0, 0.28, 0.295, 0.312, 0.32, 0.72, 0.735, 0.752, 0.768, 0.785, 1],
+                        ease: "easeInOut",
+                      }}
+                      style={{
+                        left: eye.left,
+                        top: "32.8%",
+                        width: eye.width,
+                        height: "4.2%",
+                        transformOrigin: "top center",
+                        borderRadius: "46% 46% 42% 42% / 35% 35% 65% 65%",
+                        background:
+                          "linear-gradient(180deg, rgb(146,146,146) 0%, rgb(118,118,118) 68%, rgb(34,34,34) 100%)",
+                        borderBottom: "2px solid rgb(22,22,22)",
+                      }}
+                      className="pointer-events-none absolute block"
+                    />
+                  ))}
+                </>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* LAYER 3 (Z = +88px): Foreground Floating 3D "My ability card" Pill */}
+        <motion.div
           className="pointer-events-none absolute bottom-[10%] left-[6%] z-10"
           style={{
-            transform: `translate3d(${tilt.tx * 1.25}px, ${tilt.ty * 1.25}px, 74px)`,
-            transition: isResting
-              ? "transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)"
-              : "transform 0.12s ease-out",
+            x: pillTx,
+            y: pillTy,
+            z: 88,
           }}
         >
-          <span className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E4CA92]/65 bg-[#141210]/90 px-4 text-[13px] font-semibold text-[#F5ECD8] shadow-[0_14px_30px_-10px_rgba(200,164,93,0.45)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[3px] group-hover:border-[#E4CA92] group-hover:bg-[#1E1B18]">
+          <motion.span
+            animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
+            transition={{ duration: 4.4, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E4CA92]/65 bg-[#141210]/90 px-4 text-[13px] font-semibold text-[#F5ECD8] shadow-[0_14px_30px_-10px_rgba(200,164,93,0.45)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[3px] group-hover:border-[#E4CA92] group-hover:bg-[#1E1B18]"
+          >
             <span className="h-2 w-2 rounded-full bg-[#E4CA92] shadow-[0_0_8px_rgba(228,202,146,0.9)]" />
             <span>My ability card</span>
-          </span>
-        </div>
-      </div>
+          </motion.span>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }

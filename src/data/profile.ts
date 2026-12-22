@@ -25,10 +25,10 @@ export const PROFILE = {
   resumePath: process.env.NEXT_PUBLIC_RESUME_PATH || "/resume/Thanusha_M_Resume.pdf",
   portrait: {
     heroImage: "/images/thanusha-card-cutout.png",
-    cardImage: "/images/thanusha-card.jpg",
+    cardImage: "/images/thanusha-3d-card.jpg",
     filterCss:
       "grayscale(100%) sepia(24%) saturate(135%) hue-rotate(-6deg) contrast(1.07) brightness(1.03)",
-    alt: "3D studio portrait of Thanusha M in warm champagne gold monochrome lighting",
+    alt: "Animated 3D character portrait of Thanusha M in monochrome and champagne gold studio lighting",
   },
   preloaderTitles: [
     "Software Engineer",
