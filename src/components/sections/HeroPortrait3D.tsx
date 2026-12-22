@@ -94,7 +94,7 @@ export function HeroPortrait3D({ onOpenAbilityCard }: HeroPortrait3DProps) {
             onOpenAbilityCard();
           }
         }}
-        aria-label="Animated 3D studio portrait of Thanusha M with champagne gold orbital light — click to open interactive 3D ability card"
+        aria-label="Animated 3D studio portrait of Thanusha M — click to open interactive 3D ability card"
         data-cursor="Open Ability Card"
         style={{
           transformStyle: "preserve-3d",

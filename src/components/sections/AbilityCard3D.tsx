@@ -273,7 +273,7 @@ export function AbilityCard3D({ compact = false }: AbilityCard3DProps) {
                 <div className="relative h-40 w-40 overflow-hidden rounded-full border-2 border-[#E4CA92]/90 bg-[#100E0C] shadow-[0_20px_38px_rgba(0,0,0,0.75),0_0_38px_rgba(200,164,93,0.45)]">
                   <Image
                     src={PROFILE.portrait.cardImage}
-                    alt={PROFILE.portrait.alt}
+                    alt={PROFILE.portrait.cardAlt}
                     fill
                     unoptimized
                     sizes="160px"
