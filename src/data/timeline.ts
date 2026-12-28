@@ -35,7 +35,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     index: "02",
     displayYear: "2024",
     period: "March – April 2024",
-    title: "Web Developer Intern",
+    title: "Web Developer",
     organization: "Orion Web Service",
     type: "internship",
     summary:
@@ -45,7 +45,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       "API integration & relational database connectivity",
       "Structured debugging, edge-case testing & code refinement",
     ],
-    badge: "INDUSTRY INTERNSHIP",
+    badge: "WEB ENGINEERING",
   },
   {
     id: "mca",
@@ -70,11 +70,11 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     index: "04",
     displayYear: "2025",
     period: "June – September 2025",
-    title: "Data Analyst Intern",
+    title: "Data Analyst",
     organization: "iStudio",
     type: "internship",
     summary:
-      "Focused on transforming raw business data into decision-ready insights using Python, SQL, structured data transformation pipelines, and analytical dashboards.",
+      "Data analytics internship focused on transforming raw business data into decision-ready insights using Python, SQL, structured data transformation pipelines, and analytical dashboards.",
     highlights: [
       "Python & SQL data extraction and transformation workflows",
       "Analytical metric modeling and data quality verification",
@@ -87,12 +87,12 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     index: "05",
     displayYear: "2026",
     period: "February – May 2026",
-    title: "Associate Software Engineer Intern",
+    title: "Associate Software Engineer",
     organization: "Mphasis",
     location: "Bengaluru",
     type: "internship",
     summary:
-      "Enterprise engineering experience spanning backend workflows, Python-based data processing, rigorous data validation, analytics, and business reporting systems.",
+      "Enterprise software engineering internship spanning backend workflows, Python-based data processing, rigorous data validation, analytics, and business reporting systems.",
     highlights: [
       "Backend workflow engineering and Python-based data processing",
       "Automated data validation checks for enterprise reliability",

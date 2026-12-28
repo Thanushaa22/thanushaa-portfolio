@@ -200,6 +200,17 @@ function MilestoneCard3D({
             </p>
           </div>
 
+          {milestone.type === "internship" && (
+            <div
+              className="relative z-10 mt-3"
+              style={{ transform: "translateZ(13px)" }}
+            >
+              <span className="inline-flex items-center rounded-md border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#C8A45D]">
+                Internship
+              </span>
+            </div>
+          )}
+
           <p
             className="relative z-10 mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base"
             style={{ transform: "translateZ(10px)" }}
