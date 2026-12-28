@@ -74,4 +74,4 @@ To redeploy or configure environment variables in Vercel:
    - `CONTACT_TO_EMAIL=thanushamanjunath2233@gmail.com`
    - `CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>`
    - `RESEND_API_KEY=<your_resend_api_key>` *(optional)*
-3. Push to `main` to trigger an automatic deployment.
+3. Push to `main` to trigger an automatic deployment
